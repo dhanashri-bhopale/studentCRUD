@@ -1,0 +1,77 @@
+
+
+<div class="container-fluid">
+    <h2 class="mt-4">Student Details :-</h2>
+    <div class="row mt-4">
+    <div 
+    class="col-md-5">
+        <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" #fname class="form-control" id="fname">
+
+            <label for="fname">Last Name</label>
+            <input type="text" #lname class="form-control" id="lname">
+
+            <label for="fname">Email</label>
+            <input type="text" #email class="form-control" id="email">
+
+            <label for="fname">Contact</label>
+            <input type="text" #contact class="form-control" id="contact">
+
+            <button 
+            *ngIf="!isInEdit"
+            (click)="onAdd()"
+            class="btn-block mt-4" mat-raised-button color="primary">Add Student</button>
+
+            <button 
+            *ngIf="isInEdit"
+            (click)="onUpdate()"
+            class="btn-block mt-4" mat-raised-button color="warn">Update Student</button>
+        </div>
+    </div>
+    <div class="col-md-7">
+        <div 
+        *ngIf="stdArr.length > 0 ; else nostudent"
+        class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Sr. No.</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Contact</th>
+                        <th>Add</th>
+                        <th>Remove</th>
+                    </tr>
+                </thead>
+                <tbody *ngFor="let std of stdArr; let i= index ; trackBy:trackById">
+                    <tr>
+                        <td class="text-center">{{i + 1}}</td>
+                        <td>{{std.fname}} {{std.lname}}</td>
+                        <td>{{std.email}}</td>
+                        <td>{{std.contact}}</td>
+                        <td>
+                            <button 
+                            (click)="onEdit(std)"
+                            class="text-center" mat-icon-button color="primary">
+                            <mat-icon>edit</mat-icon>
+                            </button>
+                        </td>
+                        <td>
+                            <button 
+                            (click)="onRemove(std.id)"
+                            class="text-center" mat-icon-button color="warn">
+                            <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <ng-template #nostudent>
+        <span class="alert alert-success">No Students Details !!!</span>
+    </ng-template>
+</div>
+</div>
